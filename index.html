@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="description" content="Net-worth summary and credit-card expense drill-down backed by your own Google Sheet.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>PWA Demo - Finances</title>
+</head>
+<body class="logged-out">
+  <div class="app-layout" hidden>
+    <aside class="sidebar">
+      <div class="brand">PWA Demo - Finances</div>
+      <nav class="nav" aria-label="Pages">
+        <button class="nav-item active" type="button" data-page="summary" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8" /><path d="M5 10v10h14V10" /><path d="M9 20v-6h6v6" /></svg>
+          <span>Summary</span>
+        </button>
+        <button class="nav-item" type="button" data-page="transactions">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20" /><path d="M6 15h4" /></svg>
+          <span>Expenses</span>
+        </button>
+        <button class="nav-item" type="button" data-page="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span id="status" class="status" role="status">Checking…</span>
+        <div id="sidebar-user" class="sidebar-user" hidden>
+          <img id="sidebar-avatar" class="avatar" alt="" referrerpolicy="no-referrer">
+          <div class="sidebar-user-text">
+            <span id="sidebar-name" class="sidebar-name"></span>
+            <span id="sidebar-sheet" class="sidebar-drive"></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header>
+        <h1 id="page-title">Summary</h1>
+        <div class="mobile-topbar" aria-label="Account and connection">
+          <div id="mobile-user" class="sidebar-user mobile-user" hidden>
+            <img id="mobile-avatar" class="avatar" alt="" referrerpolicy="no-referrer">
+            <div class="sidebar-user-text">
+              <span id="mobile-name" class="sidebar-name"></span>
+              <span id="mobile-sheet" class="sidebar-drive"></span>
+            </div>
+          </div>
+          <span id="mobile-status" class="status mobile-status" role="status">Online</span>
+          <button id="mobile-settings" class="icon-button" type="button" aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section id="page-login" class="page login-page" hidden>
+          <div class="login-card">
+            <h2>Sign in to continue</h2>
+            <p>Your spreadsheet stays in your own Google account. Signing in also grants the app access to read your summary tabs and add categorized transactions.</p>
+            <div id="auth" class="auth auth-login"></div>
+            <p class="setup-note">The app only accesses spreadsheets you choose with Google Picker.</p>
+          </div>
+        </section>
+
+        <section id="page-summary" class="page" hidden>
+          <article id="sheet-prompt" class="setup-card" hidden>
+            <h2>Choose your spreadsheet</h2>
+            <p class="setup-intro">Pick a Google Sheet with tabs for current account, savings, investments and pension balances. You can add a Transactions tab for card reports.</p>
+            <button id="choose-sheet" class="primary" type="button">Choose spreadsheet</button>
+          </article>
+          <div id="net-worth" class="net-worth" hidden></div>
+          <div id="summary-grid" class="card-grid"></div>
+        </section>
+
+        <section id="page-transactions" class="page" hidden>
+          <article class="setup-card">
+            <h2>Add a card report</h2>
+            <p class="setup-intro">Upload a Max or Cal CSV. Rows are converted to one format, categorised automatically, and appended to the <strong>Transactions</strong> tab.</p>
+            <div class="upload-row">
+              <label>Provider
+                <select id="report-provider" aria-label="Report provider">
+                  <option value="max">Max</option>
+                  <option value="cal">Cal</option>
+                </select>
+              </label>
+              <label>CSV file
+                <input id="report-file" type="file" accept=".csv,text/csv" aria-label="Transaction report CSV">
+              </label>
+            </div>
+            <div id="upload-preview" class="preview" hidden>
+              <p id="preview-count" class="sync-detail"></p>
+              <div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Category</th></tr></thead><tbody id="preview-body"></tbody></table></div>
+              <button id="add-transactions" class="primary" type="button">Add to Sheet</button>
+            </div>
+            <p id="upload-note" class="sync-detail" role="status"></p>
+          </article>
+
+          <article class="setup-card">
+            <h2>Monthly expenses</h2>
+            <div id="month-list" class="month-list"></div>
+          </article>
+        </section>
+
+        <section id="page-settings" class="page" hidden>
+          <article class="setup-card">
+            <h2>Data source</h2>
+            <p id="sheet-detail" class="setup-intro">No spreadsheet chosen yet.</p>
+            <div class="sync-row">
+              <button id="change-sheet" class="secondary" type="button">Choose spreadsheet</button>
+              <button id="settings-signout" class="secondary" type="button">Sign out</button>
+            </div>
+            <p id="last-sync" class="sync-detail" hidden>Last synced: —</p>
+          </article>
+          <p id="app-version" class="app-version"></p>
+        </section>
+
+        <section id="detail-view" class="page" hidden>
+          <button id="detail-back" class="secondary" type="button">← Back</button>
+          <div id="detail-content"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="version.js"></script>
+  <script src="categories.js"></script>
+  <script src="csv.js"></script>
+  <script src="auth.js"></script>
+  <script src="sheets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
