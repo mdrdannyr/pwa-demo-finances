@@ -209,7 +209,8 @@ tr:last-child td { border-bottom: 0; }
 .drive-link { display: inline-block; margin-top: 0.5rem; color: var(--accent); font-size: 0.85rem; }
 .app-version { margin: 0.5rem 0 1rem; text-align: center; font-size: 0.75rem; color: var(--muted); }
 
-body.logged-out .app-layout { display: none; }
+body.logged-out .sidebar { display: none; }
+body.logged-out header { display: none; }
 
 @media (max-width: 720px) {
   .app-layout { display: block; padding-bottom: calc(5.25rem + var(--safe-bottom)); }

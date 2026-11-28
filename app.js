@@ -319,7 +319,7 @@
       workbook = null;
       pendingRecords = [];
       document.body.classList.add("logged-out");
-      appLayout.hidden = true;
+      appLayout.hidden = false;
       loginPage.hidden = false;
       [summaryPage, transactionsPage, settingsPage, detailPage].forEach((el) => { el.hidden = true; });
       try {
