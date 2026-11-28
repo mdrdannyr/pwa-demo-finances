@@ -4,7 +4,7 @@ An installable, offline-capable PWA that turns one Google Sheet into a net-worth
 
 ## Features
 
-- Google sign-in with a single popup that requests profile, Google Sheets read/write, and `drive.file`
+- Google sign-in with a single popup that requests profile and per-file `drive.file` access only
 - Google Picker to choose the spreadsheet; only that spreadsheet is read
 - Net-worth summary from multiple balance tabs, with a drill-down into the accounts behind each total
 - Max and Cal CSV report upload, normalized into one transaction format with automatic categorisation
@@ -29,7 +29,7 @@ Then open http://localhost:8000.
    - `http://localhost:8000` (and `http://localhost` for local testing)
 3. Put the client ID in `config.js` as `googleClientId`.
 4. Create an API key, restrict it to your HTTP referrers and the **Google Picker API**, and put it in `config.js` as `googleDriveApiKey`.
-5. The app requests `openid email profile`, `https://www.googleapis.com/auth/spreadsheets`, and `https://www.googleapis.com/auth/drive.file`. The `drive.file` scope is used for Picker access; Sheets API scopes are required to read cell values and append rows.
+5. The app requests `openid email profile` plus `https://www.googleapis.com/auth/drive.file` only. The Sheets API supports `drive.file`, so Google Picker grants access to the single spreadsheet you choose. The consent screen will say: "See, edit, create, and delete only the specific Google Drive files you use with this app." No broad Sheets scope is requested.
 
 ## Spreadsheet layout
 

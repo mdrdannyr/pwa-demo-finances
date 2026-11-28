@@ -1,11 +1,12 @@
 (() => {
   const PROFILE_KEY = "pwa-finances-profile";
   const CONSENT_KEY = "pwa-finances-sheets-consent";
+  // drive.file is supported by the Sheets API methods this app uses, so the
+  // Picker selection limits access to just the spreadsheet the user chooses.
   const SCOPES = [
     "openid",
     "email",
     "profile",
-    "https://www.googleapis.com/auth/spreadsheets",
     "https://www.googleapis.com/auth/drive.file"
   ].join(" ");
   const USERINFO_URL = "https://www.googleapis.com/oauth2/v3/userinfo";
